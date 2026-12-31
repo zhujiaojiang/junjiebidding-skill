@@ -1,0 +1,15 @@
+# Protect private enterprise knowledge & active bid projects
+knowledge/**/*
+!knowledge/**/README.md
+!knowledge/**/.gitkeep
+!knowledge/*/
+projects/**/*
+!projects/README.md
+!projects/.gitkeep
+temp/
+__pycache__/
+*.py[cod]
+*.bak*
+~$*
+.DS_Store
+Thumbs.db
