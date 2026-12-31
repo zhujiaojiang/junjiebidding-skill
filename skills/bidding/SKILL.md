@@ -1,6 +1,11 @@
 ---
 name: junjiebidding
+version: 1.1.0
+display_name: JunJie Bidding 招投标全流程专家
+display_name_en: JunJie Bidding Assistant
 description: 跨行业通用招投标全流程 Skill（bidding / tender / RFP / proposal）：支持招投标、投标、标书、应标、招标文件解析、采购需求与评分表编制、技术标、商务标、偏离表、废标项追踪、本地资质与业绩匹配、报价红线管控、官方格式搬运、Word 真实页码核对、评标视角自查及签章递交核查。自带零拷贝知识库迁移工具（onboard_knowledge.py）与确定性 Python 质检脚本。普通文档编辑不因此进入完整投标流程。
+description_zh: 跨行业通用招投标全流程 Skill：支持甲方采购参数与评分标准编制，以及乙方解标分析、本地资质业绩匹配、报价红线管控、技术响应、官方模板搬运、Word 真实页码断言与评委视角自查，自带零拷贝本地知识库迁移脚本。
+description_en: Cross-industry local-first bidding and tender workflow Skill covering RFP parameter drafting, bid analysis, qualification/case matching, official DOCX template cloning, real Word page-number assertions, evaluator-perspective self-review, and zero-copy local knowledge onboarding.
 ---
 
 > **规则与资料入口**：仓库根目录（见根目录 `AGENTS.md`）。包内入口相对本文件所在目录解析；私有企业知识库位于 `knowledge/`（支持通过 `tools/onboard_knowledge.py --source "<已有资料目录>" --mode index-only` 零拷贝一键接入），当前项目工作区位于 `projects/<项目名>/`，配套脚本位于 `tools/bid-scripts/`。

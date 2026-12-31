@@ -40,11 +40,19 @@ def validate_zip(zip_path: Path) -> None:
         if not content.startswith("---"):
             raise RuntimeError("SKILL.md 缺少 YAML frontmatter")
         fm = content.split("---", 2)[1]
-        if not re.search(r"^name:\s*\S+", fm, re.M):
-            raise RuntimeError("SKILL.md frontmatter 缺少 name 字段")
-        if not re.search(r"^description:\s*\S+", fm, re.M):
-            raise RuntimeError("SKILL.md frontmatter 缺少 description 字段")
-        print(f"ZIP 校验通过：{zip_path.name}")
+        required_keys = [
+            "name",
+            "version",
+            "display_name",
+            "display_name_en",
+            "description",
+            "description_zh",
+            "description_en",
+        ]
+        for key in required_keys:
+            if not re.search(rf"^{key}:\s*\S+", fm, re.M):
+                raise RuntimeError(f"SKILL.md frontmatter 缺少 {key} 字段")
+        print(f"ZIP 校验通过：{zip_path.name}（frontmatter {len(required_keys)} 字段齐全）")
         print(f"  - 文件数：{len(names)}")
         print(f"  - 体积  ：{zip_path.stat().st_size / 1024:.1f} KB")
         print(f"  - 路径  ：{zip_path}")
