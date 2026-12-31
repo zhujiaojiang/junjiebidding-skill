@@ -1,9 +1,11 @@
 ---
 name: junjiebidding
-description: 跨行业通用招投标全流程 Skill：甲方采购参数与评分标准编制，乙方解标分析、本地资质与业绩匹配、报价红线管控、技术响应、官方模板搬运、真实页码断言、评标视角自查及签章递交核查。普通文档编辑不因此进入完整投标流程。
+description: 跨行业通用招投标全流程 Skill（bidding / tender / RFP / proposal）：支持招投标、投标、标书、应标、招标文件解析、采购需求与评分表编制、技术标、商务标、偏离表、废标项追踪、本地资质与业绩匹配、报价红线管控、官方格式搬运、Word 真实页码核对、评标视角自查及签章递交核查。自带零拷贝知识库迁移工具（onboard_knowledge.py）与确定性 Python 质检脚本。普通文档编辑不因此进入完整投标流程。
 ---
 
-> **规则与资料入口**：仓库根目录（见根目录 `AGENTS.md`）。包内入口相对本文件所在目录解析；私有企业知识库位于 `knowledge/`，当前项目工作区位于 `projects/<项目名>/`，配套脚本位于 `tools/bid-scripts/`。
+> **规则与资料入口**：仓库根目录（见根目录 `AGENTS.md`）。包内入口相对本文件所在目录解析；私有企业知识库位于 `knowledge/`（支持通过 `tools/onboard_knowledge.py --source "<已有资料目录>" --mode index-only` 零拷贝一键接入），当前项目工作区位于 `projects/<项目名>/`，配套脚本位于 `tools/bid-scripts/`。
+
+> **首次冷启动指引**：若检测到 `knowledge/` 为空且无 `knowledge/LOCAL_INDEX.md`，请先主动询问用户「是否已有存放公司资质、产品手册、报价表或历史合同的本地文件夹？给我路径即可零拷贝建索引，无需搬运文件」，然后执行 `python tools/onboard_knowledge.py --source "<路径>" --mode index-only`。
 
 # 招投标技能包
 

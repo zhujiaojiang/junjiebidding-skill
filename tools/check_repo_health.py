@@ -50,7 +50,7 @@ def load_custom_blocklist(path: Path | None) -> list[tuple[str, str]]:
 
 def check_python_syntax() -> list[str]:
     errors: list[str] = []
-    py_files = sorted(SCRIPTS_DIR.rglob("*.py"))
+    py_files = sorted((ROOT / "tools").rglob("*.py"))
     for p in py_files:
         if "__pycache__" in p.parts:
             continue

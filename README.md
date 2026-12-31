@@ -27,14 +27,21 @@
 
 ---
 
-## 效果预览与虚构演示样例
+## 真实效果预览（100% 虚构演示数据生成）
 
-仓库内置一套 **100% 虚构**的智慧园区采购项目演示样例（[`examples/demo-smart-campus/`](examples/demo-smart-campus/README.md)），10 秒即可看懂用完后的核心产出形态：
+下面 4 张图直接由本仓库真实脚本生成并导出 PDF 渲染（演示项目：`示例市智慧园区综合管理平台采购项目`，全部数据虚构、无任何真实客户信息）：
 
-- [`00_投标工作台.md`](examples/demo-smart-campus/00_投标工作台.md)：人读进度表 + 机器可读 `<!-- STATE -->` JSON（跨模型/跨会话断点续作）
-- [`01b_强制条款追踪表.md`](examples/demo-smart-campus/01b_强制条款追踪表.md)：严格按契约枚举盯死 `★/▲` 否决与重要条款
-- [`03_材料缺口清单.md`](examples/demo-smart-campus/03_材料缺口清单.md)：缺证留白、不编造，明确定稿前需补齐的原件与位置
-- [`06_评标视角自查样例报告.md`](examples/demo-smart-campus/06_评标视角自查样例报告.md)：六段式评委自查估分报告 + 剩余风险分级
+| 标书分析表 · 评分标准拆解（Sheet 2） | 标书分析表 · 资格与否决红线追踪（Sheet 5） |
+|---|---|
+| ![评分表截图](docs/images/01-analysis-scoring.png) | ![资格与否决条款截图](docs/images/02-analysis-mandatory.png) |
+| **响应文件成品 · 封面与自动目录（真实页码）** | **响应文件成品 · 点对点偏离表与主观满分售后** |
+| ![封面与目录截图](docs/images/03-docx-cover-toc.png) | ![偏离表与售后方案截图](docs/images/04-docx-layout-sample.png) |
+
+可下载打开的完整虚构样例成品：
+- 📊 [`01_投标分析.xlsx`](examples/demo-smart-campus/01_投标分析.xlsx)（5 个完整 Sheet：项目概况 / 评分表 / 采购需求 / 商务要求 / 资格与否决条款）
+- 📄 [`示例项目_响应文件_样例.docx`](examples/demo-smart-campus/示例项目_响应文件_样例.docx)（经 `build_response_docx.py` 组装、`validate_docx_format.py` 零报错通过、已更新 Word 真实目录页码）
+
+更多协作中间产物样例（供 Agent 理解工作台、契约状态与六段式评委自查报告）见 [`examples/demo-smart-campus/`](examples/demo-smart-campus/README.md)。
 
 定稿门禁与仓库自检输出示例：
 
@@ -94,8 +101,9 @@ junjiebidding-skill/
 ├── AGENTS.md                        # 通用 Agent 工作规范、事实边界与反幻觉规则
 ├── LICENSE                          # MIT License
 ├── README.md                        # 项目说明（本文件）
+├── docs/images/                     # README 展示截图（100% 虚构演示导出）
 ├── examples/
-│   └── demo-smart-campus/           # 100% 虚构的演示样例（工作台/条款/缺口/自查报告）
+│   └── demo-smart-campus/           # 虚构演示样例（含真实 01_投标分析.xlsx 与 .docx 成品）
 ├── skills/
 │   └── bidding/                     # 核心技能包
 │       ├── SKILL.md                 # Skill 发现入口与五条生产纪律
@@ -110,7 +118,9 @@ junjiebidding-skill/
 │       ├── references/              # 18 份方法论、排版规范、报价规则与实战避坑指南
 │       └── templates/               # 7 份标准 Markdown 模板（工作台/真源表/清单）
 ├── tools/
-│   ├── check_repo_health.py         # 仓库健康检查（语法/契约/链接/脱敏正则审计）
+│   ├── check_repo_health.py         # 仓库健康检查（语法/契约/链接/隐私正则审计）
+│   ├── onboard_knowledge.py         # 零拷贝知识库迁移与冷启动就绪检查
+│   ├── package_skill_zip.py         # 一键打包多平台投稿 ZIP（根目录自带 SKILL.md）
 │   └── bid-scripts/                 # 自动化 Python 脚本（提取/组装/搬运/页码/质检）
 │       └── check/                   # DOCX 对比、PDF 导出、页面渲染与裁剪辅助脚本
 ├── knowledge/                       # 企业私有知识库骨架（内容已被 .gitignore 忽略）
@@ -126,29 +136,49 @@ junjiebidding-skill/
 
 ---
 
-## 快速上手（3 步）
+## 一分钟快速接入与知识库迁移
 
-### 第 1 步：克隆仓库并安装依赖
+### 方式一：给你的 AI Agent 一句话自动装（最省心）
+
+把下面这段话直接发给 Claude Code / Codex / Antigravity / Cursor / WorkBuddy 等任意 Agent：
+
+> 请帮我克隆 `https://github.com/zhujiaojiang/junjiebidding-skill.git`，安装 `tools/bid-scripts/requirements.txt` 依赖，然后用 `python tools/onboard_knowledge.py --source "<我现有的公司和产品资料文件夹路径>" --mode index-only` 为我零拷贝建立本地知识库索引，完成后运行 `python tools/onboard_knowledge.py --check` 告诉我准备好了哪些资料。
+
+### 方式二：一行命令接入 `skills.sh` 生态
+
+```bash
+npx skills add zhujiaojiang/junjiebidding-skill
+```
+
+### 方式三：国内 Skill 平台直接导入投稿包 ZIP
+
+前往 [Releases](https://github.com/zhujiaojiang/junjiebidding-skill/releases) 下载 `junjiebidding-skill-v1.1.0.zip`（ZIP 根目录直接平铺 `SKILL.md`、`references/`、`templates/`、`scripts/`），可直接上传或导入**千问办公、腾讯 WorkBuddy、SkillHub** 等支持标准 Skill 包的平台。你也可以本地一键重新打包：
+
+```bash
+python tools/package_skill_zip.py --version v1.1.0
+```
+
+### 方式四：手动克隆与已有资料零拷贝迁移
 
 ```bash
 git clone https://github.com/zhujiaojiang/junjiebidding-skill.git
 cd junjiebidding-skill
 pip install -r tools/bid-scripts/requirements.txt
+
+# 推荐：零拷贝扫描你现有的杂乱公司/产品/合同文件夹，自动分类生成本地索引（不搬动也不复制原文件）
+python tools/onboard_knowledge.py --source "D:/我的公司资料" --mode index-only
+
+# 或者：自动按 7 大分类复制到 knowledge/ 目录
+python tools/onboard_knowledge.py --source "D:/我的公司资料" --mode copy
+
+# 随时检查冷启动资料缺口
+python tools/onboard_knowledge.py --check
 ```
 
-> 说明：部分脚本（`auto_fit_excel.py`、`report_page_numbers.py` 及 `check/export_pdf.py`）依赖 Windows 下的 Microsoft Office/WPS COM 接口（`pywin32`）；文本提取、DOCX 组装、格式校验、页码引用断言与包完整性校验可在通用 Python 环境运行。
+- 不论使用 `index-only` 还是 `copy`，生成的 `knowledge/LOCAL_INDEX.md`、`knowledge/local_index.json` 以及你放入 `knowledge/`、`projects/` 的全部私有文件都被 `.gitignore` 默认拦截，绝不会被误推到 GitHub。
+- 说明：部分脚本（`auto_fit_excel.py`、`report_page_numbers.py` 及 `check/export_pdf.py`）依赖 Windows 下的 Microsoft Office/WPS COM 接口（`pywin32`）；文本提取、DOCX 组装、格式校验、页码引用断言与包完整性校验可在通用 Python 环境运行。
 
-### 第 2 步：按需填充私有知识库 `knowledge/`
-
-打开 [`knowledge/README.md`](knowledge/README.md)，按冷启动清单放入贵单位自己的资料（营业执照、资质、产品白皮书、当期报价表、历史合同、法规原文、历史标书等）。
-
-- 你可以先只放 1 份公司简介、1 份主推产品资料和 2—3 份历史合同即可跑通流程；
-- 放进去的文件会被 `.gitignore` 自动忽略，执行 `git status` 可随时核对；
-- 可选：运行 `python tools/bid-scripts/index_materials.py` 为本地资料生成检索索引。
-
-### 第 3 步：在 Agent 客户端中加载使用
-
-将本仓库设为工作区（或在你的全局配置中链接 `skills/bidding/`），直接用自然语言发出任务指令即可：
+### 加载后直接用自然语言指挥 Agent
 
 | 场景 | 示例指令 |
 |---|---|
@@ -161,21 +191,24 @@ pip install -r tools/bid-scripts/requirements.txt
 
 ---
 
-## 配套脚本清单（`tools/bid-scripts/`）
+## 配套脚本清单（`tools/`）
 
 | 脚本 | 作用 |
 |---|---|
-| `extract_text.py` | 批量提取 PDF/DOCX/DOC/TXT/MD/CSV 文本并输出提取报告 |
-| `index_materials.py` | 构建本地资料库索引 |
-| `auto_fit_excel.py` | Excel COM AutoFit 后处理（收紧短列、恢复长文本列、自适应行高） |
-| `auto_number_headings.py` | 标题自动编号辅助 |
-| `build_response_docx.py` | 将 Markdown 中间稿按标书排版规范组装为 DOCX |
-| `copy_official_form.py` | 按唯一锚点从官方 DOCX 克隆原段落与原表格并填值 |
-| `report_page_numbers.py` | 驱动 Word/WPS 获取标题→真实页码映射表 |
-| `validate_page_refs.py` | **页码硬断言**：比对目录/导航表/汇总表/偏离表页码与真实页码 |
-| `validate_docx_format.py` | 排版门禁（字体、字号、行距、缩进、分页） |
-| `validate_bid_package.py` | 最终包完整性门禁（强制条款、残留占位符、必交项） |
-| `check/*.py` | 表单比对、PDF 导出、文本提取、页面映射、页摘要、页面渲染与裁剪 |
+| `tools/onboard_knowledge.py` | **零拷贝知识库迁移**（`--source` 智能分类建索引）与 `--check` 冷启动就绪检查 |
+| `tools/package_skill_zip.py` | 一键打包符合多平台根目录 `SKILL.md` 规范的独立投稿 ZIP |
+| `tools/check_repo_health.py` | 零依赖仓库健康与隐私/路径正则审计 |
+| `tools/bid-scripts/extract_text.py` | 批量提取 PDF/DOCX/DOC/TXT/MD/CSV 文本并输出提取报告 |
+| `tools/bid-scripts/index_materials.py` | 构建本地资料库索引 |
+| `tools/bid-scripts/auto_fit_excel.py` | Excel COM AutoFit 后处理（收紧短列、恢复长文本列、自适应行高） |
+| `tools/bid-scripts/auto_number_headings.py` | 标题自动编号辅助 |
+| `tools/bid-scripts/build_response_docx.py` | 将 Markdown 中间稿按标书排版规范组装为 DOCX |
+| `tools/bid-scripts/copy_official_form.py` | 按唯一锚点从官方 DOCX 克隆原段落与原表格并填值 |
+| `tools/bid-scripts/report_page_numbers.py` | 驱动 Word/WPS 获取标题→真实页码映射表 |
+| `tools/bid-scripts/validate_page_refs.py` | **页码硬断言**：比对目录/导航表/汇总表/偏离表页码与真实页码 |
+| `tools/bid-scripts/validate_docx_format.py` | 排版门禁（字体、字号、行距、缩进、分页） |
+| `tools/bid-scripts/validate_bid_package.py` | 最终包完整性门禁（强制条款、残留占位符、必交项） |
+| `tools/bid-scripts/check/*.py` | 表单比对、PDF 导出、文本提取、页面映射、页摘要、页面渲染与裁剪 |
 
 ---
 
