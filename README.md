@@ -1,10 +1,59 @@
 # junjiebidding-skill
 
+[![Health Check](https://github.com/zhujiaojiang/junjiebidding-skill/actions/workflows/health-check.yml/badge.svg)](https://github.com/zhujiaojiang/junjiebidding-skill/actions/workflows/health-check.yml)
+[![Release](https://img.shields.io/github/v/release/zhujiaojiang/junjiebidding-skill)](https://github.com/zhujiaojiang/junjiebidding-skill/releases)
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)
+[![GitHub stars](https://img.shields.io/github/stars/zhujiaojiang/junjiebidding-skill?style=social)](https://github.com/zhujiaojiang/junjiebidding-skill/stargazers)
+
 面向招投标全流程的**本地化 Agent Skill + 确定性 Python 质检脚本工具包**。
 
 与依赖云端 SaaS 上传招标文件和企业资质的 AI 写标书工具不同，本项目坚持**本地知识库、私有数据不出本机、官方格式原样搬运、关键数字与页码脚本硬断言**的工程路线，适合对专业深度、数据保密和交付零低级错误有高要求的投标团队。
 
 > 本仓库为**跨行业通用脱敏版本**，不包含任何特定公司、产品、客户或历史项目数据。使用者只需按 `knowledge/` 下的说明放入自己的资料即可开箱使用（已通过 `.gitignore` 默认保护，防止私有资料误推送到 GitHub）。
+
+---
+
+## 为什么选择本地 Skill + 确定性脚本门禁？
+
+| 对比维度 | 常见云端 AI 写标书 SaaS | junjiebidding-skill（本项目） |
+|---|---|---|
+| **数据隐私与合规** | 需将招标文件、资质、报价、投标稿上传第三方云端 | **100% 本地处理**，私有知识库与项目文件不出本机 |
+| **官方格式保真** | 导出通用 DOCX，常需手动调整表格与签章区 | **原件无损克隆**：直接复制官方段落/表格填值 + `01d` 逐字核对 |
+| **页码准确度** | 补填材料或改稿后需人工逐页重核目录与偏离表 | **Word 真实页码脚本断言**：输出目录/导航表/汇总表/偏离表 **不符 = 0** |
+| **参数与证书防幻觉** | 易生成通用套话或误引过期台账 | **一事实一真源**：证书有效期看原图、标准查原文、缺证一律留白标缺口 |
+| **评委视角提分** | 侧重“把字凑满”，缺乏主观分满分要素拆解 | 内置**六段式评委视角自查**：条款落点表 + 评分逐项判档估分 + P0/P1/P2 风险 |
+| **跨工具与使用成本** | 强绑定单一平台，按席位/积分/字数持续付费 | **MIT 免费开源**，跨 Claude Code / Codex / Antigravity / Cursor 等复用 |
+
+---
+
+## 效果预览与虚构演示样例
+
+仓库内置一套 **100% 虚构**的智慧园区采购项目演示样例（[`examples/demo-smart-campus/`](examples/demo-smart-campus/README.md)），10 秒即可看懂用完后的核心产出形态：
+
+- [`00_投标工作台.md`](examples/demo-smart-campus/00_投标工作台.md)：人读进度表 + 机器可读 `<!-- STATE -->` JSON（跨模型/跨会话断点续作）
+- [`01b_强制条款追踪表.md`](examples/demo-smart-campus/01b_强制条款追踪表.md)：严格按契约枚举盯死 `★/▲` 否决与重要条款
+- [`03_材料缺口清单.md`](examples/demo-smart-campus/03_材料缺口清单.md)：缺证留白、不编造，明确定稿前需补齐的原件与位置
+- [`06_评标视角自查样例报告.md`](examples/demo-smart-campus/06_评标视角自查样例报告.md)：六段式评委自查估分报告 + 剩余风险分级
+
+定稿门禁与仓库自检输出示例：
+
+```text
+$ python tools/bid-scripts/validate_page_refs.py projects/demo/05_成品/响应文件_定稿.docx
+[INFO] 正在读取真实 Word 页码映射表... (共 128 页)
+[CHECK] 目录（TOC）          : 34 条目，不符 0
+[CHECK] 表一 商务响应导航表   : 12 条目，不符 0
+[CHECK] 表二 评分点导航表     : 18 条目，不符 0
+[CHECK] 表三 技术偏离汇总表   : 46 条目，不符 0
+RESULT: PASS (不符 0)
+
+$ python tools/check_repo_health.py
+[1/4] Python syntax: 18 files checked, 0 error(s)
+[2/4] Contract enums: 2 templates checked, 0 error(s)
+[3/4] Markdown links/refs: ... checked, 0 error(s)
+[4/4] Privacy/path audit: ... files scanned, 0 hit(s)
+ALL CHECKS PASSED (0 errors, 0 sensitive hits).
+```
 
 ---
 
@@ -41,9 +90,12 @@ flowchart LR
 
 ```text
 junjiebidding-skill/
+├── .github/workflows/health-check.yml # GitHub Actions 自动体检 CI
 ├── AGENTS.md                        # 通用 Agent 工作规范、事实边界与反幻觉规则
 ├── LICENSE                          # MIT License
 ├── README.md                        # 项目说明（本文件）
+├── examples/
+│   └── demo-smart-campus/           # 100% 虚构的演示样例（工作台/条款/缺口/自查报告）
 ├── skills/
 │   └── bidding/                     # 核心技能包
 │       ├── SKILL.md                 # Skill 发现入口与五条生产纪律
@@ -79,7 +131,7 @@ junjiebidding-skill/
 ### 第 1 步：克隆仓库并安装依赖
 
 ```bash
-git clone <your-repo-url> junjiebidding-skill
+git clone https://github.com/zhujiaojiang/junjiebidding-skill.git
 cd junjiebidding-skill
 pip install -r tools/bid-scripts/requirements.txt
 ```
@@ -145,3 +197,7 @@ python tools/check_repo_health.py
 
 - 本项目提供的规则、模板与脚本仅作为投标工作流与质量核查辅助工具，不构成法律意见或中标保证。最终递交前请务必由具备资质的人员复核商务条款、报价、签章与资格材料真实性。
 - 采用 [MIT License](LICENSE) 开源协议。
+
+---
+
+如果这套本地化投标工程体系对你有启发或省下了加班时间，欢迎点个 **Star** ⭐ 支持，也欢迎通过 Issue / PR 分享更多行业的实战避坑经验！
